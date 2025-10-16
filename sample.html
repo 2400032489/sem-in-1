@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Product Listing with Filter</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 600px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    label {
+      font-weight: bold;
+    }
+    select {
+      padding: 5px;
+      margin: 10px 0 20px 0;
+    }
+    ul {
+      list-style: none;
+      padding-left: 0;
+    }
+    li {
+      border: 1px solid #ddd;
+      padding: 10px;
+      margin-bottom: 10px;
+      border-radius: 4px;
+    }
+    em {
+      color: #666;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Product Listing</h2>
+
+  <label for="category-select">Filter by category:</label>
+  <select id="category-select">
+    <option value="All">All</option>
+    <option value="Stationery">Stationery</option>
+    <option value="Bags">Bags</option>
+    <option value="Electronics">Electronics</option>
+  </select>
+
+  <ul id="product-list"></ul>
+
+  <script>
+    const products = [
+      { name: "Pen", price: 1.5, category: "Stationery" },
+      { name: "Notebook", price: 3, category: "Stationery" },
+      { name: "Backpack", price: 25, category: "Bags" },
+      { name: "Laptop Bag", price: 40, category: "Bags" },
+      { name: "Smartphone", price: 300, category: "Electronics" },
+      { name: "Headphones", price: 50, category: "Electronics" },
+    ];
+
+    const categorySelect = document.getElementById("category-select");
+    const productList = document.getElementById("product-list");
+
+    function renderProducts(filterCategory) {
+      productList.innerHTML = ""; // Clear current list
+
+      // Filter products based on selected category
+      const filteredProducts =
+        filterCategory === "All"
+          ? products
+          : products.filter((p) => p.category === filterCategory);
+
+      if (filteredProducts.length === 0) {
+        productList.innerHTML = "<li>No products found.</li>";
+        return;
+      }
+
+      filteredProducts.forEach((product) => {
+        const li = document.createElement("li");
+        li.innerHTML = `<strong>${product.name}</strong> - $${product.price.toFixed(
+          2
+        )} <em>(${product.category})</em>`;
+        productList.appendChild(li);
+      });
+    }
+
+    // Initial render with all products
+    renderProducts("All");
+
+    // Listen for category changes
+    categorySelect.addEventListener("change", (e) => {
+      renderProducts(e.target.value);
+    });
+  </script>
+</body>
+</html>
